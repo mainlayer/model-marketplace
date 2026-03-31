@@ -1,12 +1,26 @@
 """
 Fine-Tuned Model Marketplace — FastAPI application.
 
+Production-ready marketplace for publishing and running fine-tuned AI models.
+All inference is metered and paid via Mainlayer payment infrastructure.
+
 Endpoints:
-  GET  /models                  Browse available models
+  GET  /models                  Browse available models (paginated, filterable)
   POST /models                  Publish a fine-tuned model
-  GET  /models/{id}             Model detail
-  POST /models/{id}/infer       Run inference (requires Mainlayer payment)
+  GET  /models/{id}             Model detail and metadata
+  POST /models/{id}/infer       Run inference (requires Mainlayer payment token)
+  GET  /publishers/{id}/stats   Publisher earnings and metrics
   GET  /health                  Health check
+
+Authentication:
+  - X-Mainlayer-Key: API key for publishing models
+  - X-Caller-Token: Payment token from Mainlayer checkout for inference
+  - X-Publisher-Id: Optional publisher identifier
+
+Pricing:
+  - Per-inference metering via Mainlayer
+  - Publisher receives 100% of inference revenue (Mainlayer processes for free)
+  - Real-time settlement
 """
 from __future__ import annotations
 
